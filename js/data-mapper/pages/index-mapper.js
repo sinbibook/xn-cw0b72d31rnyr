@@ -92,6 +92,7 @@
     if (this.maybeRedirectToLanding()) return;
 
     this.mapPropertyNames();
+    this.mapIntroVideo();
     this.mapHero();
     this.mapRoomSlides();
     this.mapSpecialList();
@@ -109,6 +110,28 @@
 
     goToLanding();
     return true;
+  };
+
+  // MAPPER: signature.videos[0] → .vimeoWrap 인트로 영상 밴드 (히어로 위)
+  // A형은 signature 섹션을 안 써서 videos/mediaType 칸을 영상 칸으로 쓴다 (크롤러가 .vimeoWrap video 를 여기 담는다).
+  // mediaType 이 'video' 일 때만 연다. 영상이 없으면 .vimeoWrap 째 숨긴다 —
+  // <video> 만 비우면 브라우저가 빈 플레이어(컨트롤 바)를 그려 히어로 위에 검은 띠가 남는다.
+  IndexMapper.prototype.mapIntroVideo = function () {
+    var signature = this.getSection().signature || {};
+    var url =
+      signature.mediaType === 'video' ? this.getFirstSelectedImage(signature.videos || []) : '';
+
+    document.querySelectorAll('[data-index-hero-video-wrap]').forEach(function (wrap) {
+      wrap.style.display = url ? '' : 'none';
+    });
+    document.querySelectorAll('[data-index-hero-video]').forEach(function (video) {
+      if (!url) {
+        video.removeAttribute('src');
+        return;
+      }
+      // 같은 URL 을 다시 넣으면 재생이 처음으로 돌아간다 (미리보기 재매핑 시)
+      if (video.getAttribute('src') !== url) video.src = url;
+    });
   };
 
   // index 페이지 섹션 (customFields.pages.index.sections[0])

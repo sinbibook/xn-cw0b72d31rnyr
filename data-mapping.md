@@ -469,6 +469,7 @@ about[i] 기준으로 동적 생성 (li.landing_card > a):
 
 | data-\* 속성                     | 요소                                                     | JSON 경로                                                                   |
 | -------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `data-index-hero-video-wrap` / `data-index-hero-video` | `.vimeoWrap` (히어로 위 인트로 영상 밴드) | `index.signature.videos[isSelected][0]` — `signature.mediaType === 'video'` 일 때만 노출, 없으면 밴드째 숨김. A형은 signature 를 안 써서 영상 칸으로 쓴다 (원본 pumdaps.co.kr) |
 | `data-index-hero-slides`         | `.main_visual .swiper-wrapper`                           | `pages.index.sections[0].hero.images[isSelected]` (배경 슬라이드 동적 생성) |
 | `data-index-hero-title`          | `.main_txt_top strong`                                   | `index.hero.title` → 폴백 `getPropertyNameEn()`                             |
 | `data-index-hero-logo`           | `.main_txt_top .hero_logo`                               | `index.essence.images[isSelected][0]` — 있으면 WELCOME 줄·strong 대신 로고 (원본 히어로 표시명 자리가 이미지인 숙소만, 아그니초시매). 641px 이상 최대 420×220 / 640px 이하 200×105 |
